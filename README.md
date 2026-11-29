@@ -311,4 +311,6 @@ Republic of Bangladesh. This project claims no ownership of them and does not re
 If you use the data or code, please cite:
 
 > R. Chowdhury, "DAM-Data: A Reproducible ETL Pipeline for Bangladesh Agricultural Market Price Data,"
-> United International University, 2026 (manuscript under review). DOI: 10.5281/zenodo.XXXXXXX
+> United International University, 2026 (manuscript under review). DOI: 10.5281/zenodo.24654950
+
+
