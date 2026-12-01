@@ -382,6 +382,10 @@ def extract_pdf(pdf_path):
                 if cols is None:
                     continue                          # letter text, "reasons" table, etc.
                 unit_col, price_col = cols
+                # no serial-number column (Sylhet 2022-2023): the name is in column 0
+                # TODO(layout B): unit_col == 1 with the price further right (Sylhet/Mymensingh 2024)
+                # still yields nothing, because find_columns picks last year's price; see KNOWN_ISSUES.md
+                no_serial = unit_col == 1 and price_col == unit_col + 1
                 # horizontal extent of the current-price cell (most common among rows)
                 widths = Counter((round(row.cells[price_col][0]), round(row.cells[price_col][2]))
                                  for row in tbl.rows
@@ -397,7 +401,7 @@ def extract_pdf(pdf_path):
                     # re-read so text spilling in from neighbouring rows is dropped
                     text_cells = [text_in_cell(page.chars, row.cells[i])
                                   if i < len(row.cells) and row.cells[i] else r[i]
-                                  for i in range(1, unit_col)]
+                                  for i in (range(0, 1) if no_serial else range(1, unit_col))]
                     if has_type_col and text_cells:
                         if text_cells[0]:
                             current_type = text_cells[0]  # merged cell -> forward-fill
@@ -432,7 +436,7 @@ def extract_pdf(pdf_path):
                     if len(NUM_RE.findall(price or "")) < 2 and len(NUM_RE.findall(r[price_col] or "")) == 2:
                         price = r[price_col]
                     mn, mx = split_price(price)
-                    rows.append({"page_number": page.page_number, "serial_raw": r[0],
+                    rows.append({"page_number": page.page_number, "serial_raw": None if no_serial else r[0],
                                  "commodity_type_raw": current_type if has_type_col else None,
                                  "commodity_name_raw": name, "unit_raw": unit, "price_raw": price,
                                  "min_price_raw": mn, "max_price_raw": mx})
