@@ -13,7 +13,7 @@ records for every observation the report, URL and page it came from.
 | Observations | 194,568 (one commodity, one division, one date) |
 | Reports | 4,590 PDFs, 4,369 with curated rows |
 | Coverage | 10 June 2020 – 28 September 2026, with gaps (see [Limitations](#limitations)) |
-| Commodities | 75 in 14 categories: cereals, pulses, oils, spices, vegetables, fish, meat, poultry, eggs, fruit, salt, milk… |
+| Commodities | 80 in 14 categories: cereals, pulses, oils, spices, vegetables, fish, meat, poultry, eggs, fruit, salt, milk… |
 | Prices | Reported minimum **and** maximum retail price, BDT |
 | Provenance | Source file, source URL and page number on every row |
 

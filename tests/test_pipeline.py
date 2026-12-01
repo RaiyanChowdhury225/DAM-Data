@@ -19,6 +19,27 @@ def test_crosswalk_is_complete():
     assert all(t and n for t, n in mapping.values())
 
 
+# Raw rows whose (category, name) is neither in commodity_map.csv nor in commodity_exclusions.csv.
+# Ratchet: lower this when names are mapped or excluded; never raise it to make the test pass.
+# Counted on prices_raw.csv as committed at 98a800b, with the crosswalk of this commit.
+UNMAPPED_RAW_ROWS_BASELINE = 34259
+
+
+def test_unmapped_raw_rows_do_not_grow():
+    mapping = clean.load_map()
+    key = lambda t, n: (clean.norm(t), clean.norm(n))
+    excl = pd.read_csv(ROOT / "data" / "commodity_exclusions.csv", dtype=str, keep_default_na=False,
+                       encoding="utf-8-sig")
+    excluded = {key(t, n) for t, n in zip(excl["category"], excl["name"])}
+    raw = pd.read_csv(ROOT / "data" / "extracted" / "prices_raw.csv", dtype=str, keep_default_na=False,
+                      encoding="utf-8-sig", usecols=["commodity_type_raw", "commodity_name_raw"])
+    keys = [key(t, n) for t, n in zip(raw["commodity_type_raw"], raw["commodity_name_raw"])]
+    unaccounted = sum(k not in mapping and k not in excluded for k in keys)
+    assert unaccounted <= UNMAPPED_RAW_ROWS_BASELINE, (
+        f"{unaccounted} raw rows are neither mapped nor excluded (baseline {UNMAPPED_RAW_ROWS_BASELINE}): "
+        "add the new names to commodity_map.csv or commodity_exclusions.csv")
+
+
 def test_crosswalk_rejects_rows_without_a_standard_name(tmp_path, monkeypatch):
     bad = tmp_path / "map.csv"
     bad.write_text("commodity_type_raw,commodity_name_raw,rows,commodity_type,commodity_name,needs_review\n"
