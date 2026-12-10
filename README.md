@@ -7,8 +7,7 @@ eight divisions of Bangladesh, but only as PDF files whose Bangla text cannot be
 DAM-Data recovers that text from the fonts embedded in the PDFs (no OCR), rebuilds the tables, standardises
 commodity names and units, and records for every observation the report, URL and page it came from.
 
-<!-- Replace with the Zenodo DOI badge after the first release -->
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24654950.svg)](https://doi.org/10.5281/zenodo.24654950)
 
 | | |
 |---|---|
@@ -307,6 +306,13 @@ Code: [MIT](LICENSE). Dataset (`data/`): CC BY 4.0, with attribution to the sour
 
 The source reports are published by the Department of Agricultural Marketing, Government of the People's
 Republic of Bangladesh. This project claims no ownership of them and does not redistribute the PDFs.
+
+Developed by Raiyan Chowdhury (Department of Data Science, United International University) under the supervision of Dr. Nahid Ferdous Aurna (Department of Computer Science and Engineering, United International University).
+
+If you use the data or code, please cite:
+
+> R. Chowdhury and N. F. Aurna, "DAM-Data: A Reproducible ETL Pipeline for Bangladesh Agricultural Market Price Data,"
+> United International University, 2026 (manuscript under review). DOI: [10.5281/zenodo.24654950](https://doi.org/10.5281/zenodo.24654950)
 
 If you use the data or code, please cite:
 
