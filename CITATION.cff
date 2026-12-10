@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "DAM-Data: A Reproducible ETL Pipeline for Bangladesh Agricultural Market Price Data"
+authors:
+  - family-names: Chowdhury
+    given-names: Raiyan
+    affiliation: "Department of Data Science, United International University"
+  - family-names: Aurna
+    given-names: Nahid Ferdous
+    affiliation: "Department of Computer Science and Engineering, United International University"
+license: MIT
+repository-code: "https://github.com/RaiyanChowdhury225/DAM-Data"
+doi: 10.5281/zenodo.24654950
